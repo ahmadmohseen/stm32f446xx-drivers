@@ -8,6 +8,8 @@
 #ifndef INC_STM32F446XX_H_
 #define INC_STM32F446XX_H_
 
+#include<stdint.h>
+
 // Base addresses of FLash and SRAM memories
 
 #define FLASH_BASEADDR			0x08000000U
@@ -34,6 +36,7 @@
 #define GPIOF_BASEADDR			(AHB1PERIPH_BASEADDR + 0x1400)
 #define GPIOG_BASEADDR			(AHB1PERIPH_BASEADDR + 0x1800)
 #define GPIOH_BASEADDR			(AHB1PERIPH_BASEADDR + 0x1C00)
+#define RCC_BASEADDR			(AHB1PERIPH_BASEADDR + 0x3800)
 
 // Base addresses of APB1  bus peripherals
 
@@ -54,6 +57,96 @@
 #define SPI1_BASEADDR			(APB2PERIPH_BASEADDR + 0x3000)
 #define SYSCFG_BASEADDR			(APB2PERIPH_BASEADDR + 0x3800)
 #define EXTI_BASEADDR			(APB2PERIPH_BASEADDR + 0x3C00)
+
+
+// Peripheral Register definition structures
+
+typedef struct {
+
+	volatile uint32_t MODER;				//GPIO port mode register
+	volatile uint32_t OTYPER;				//GPIO port output type register
+	volatile uint32_t OSPEEDER;				//GPIO port output speed register
+	volatile uint32_t PUPDR;				//GPIO port pull-up/pull-down register
+	volatile uint32_t IDR;					//GPIO port input data register
+	volatile uint32_t ODR;					//GPIO port output data register
+	volatile uint32_t BSRR;					//GPIO port bit set/reset register
+	volatile uint32_t LCKR;					//GPIO port configuration lock register
+	volatile uint32_t AFR[2];				//GPIO alternate function low[0]/high[1] registers
+
+}GPIO_RegDef_t;
+
+
+typedef struct {
+
+	volatile uint32_t CR;					//RCC clock control register
+	volatile uint32_t PLLCFGR;				//RCC PLL configuration register
+	volatile uint32_t CFGR;					//RCC clock configuration register
+	volatile uint32_t CIR;					//RCC clock interrupt register
+	volatile uint32_t AHBRSTR[3];			//RCC AHB peripheral reset registerS , [0] -> AHB1 , etc.
+	uint32_t RESERVED_1;
+	volatile uint32_t APBRSTR[2];			//RCC APB peripheral reset registers , [0] -> APB1 , etc.
+	uint32_t RESERVED_ARR_1[2];
+	volatile uint32_t AHBENR[3];			//RCC AHB peripheral clock enable registers ,  [0] -> AHB1 , etc.
+	uint32_t RESERVED_2;
+	volatile uint32_t APBENR[2];			//RCC APB peripheral clock enable registers , [0] -> APB1 , etc.
+	uint32_t RESERVED_ARR_2[2];
+	volatile uint32_t AHBLPENR[3];			//RCC AHB1 peripheral clock enable in low power mode register , [0] -> AHB1 , etc.
+	uint32_t RESERVED_3;
+	volatile uint32_t APBLPENR[2];			//RCC APB1 peripheral clock enable in low power mode register , [0] -> APB1 , etc.
+	uint32_t RESERVED_ARR_3[2];
+	volatile uint32_t BDCR;					//RCC Backup domain control register
+	volatile uint32_t CSR;					//RCC clock control and status register
+	uint32_t RESERVED_ARR_4[2];
+	volatile uint32_t SSCGR;				//RCC spread spectrum clock generation register
+	volatile uint32_t PLLI2SCFGR;			//RCC PLLI2S configuration register
+	volatile uint32_t PLLSAICFGR;			//RCC PLL configuration register
+	volatile uint32_t DCKCFGR;				//RCC dedicated clock configuration register
+	volatile uint32_t CKGATENR;				//RCC clocks gated enable register
+	volatile uint32_t DCKCFGR2;				//RCC dedicated clocks configuration register 2
+
+}RCC_RegDef_t;
+
+
+// Peripheral definitions (Peripheral base addresses typecasted to xxx_RegDef_t)
+
+#define GPIOA					((GPIO_RegDef_t*)GPIOA_BASEADDR)
+#define GPIOB					((GPIO_RegDef_t*)GPIOB_BASEADDR)
+#define GPIOC					((GPIO_RegDef_t*)GPIOC_BASEADDR)
+#define GPIOD					((GPIO_RegDef_t*)GPIOD_BASEADDR)
+#define GPIOE					((GPIO_RegDef_t*)GPIOE_BASEADDR)
+#define GPIOF					((GPIO_RegDef_t*)GPIOF_BASEADDR)
+#define GPIOG					((GPIO_RegDef_t*)GPIOG_BASEADDR)
+#define GPIOH					((GPIO_RegDef_t*)GPIOH_BASEADDR)
+
+#define RCC					((RCC_RegDef_t*)RCC_BASEADDR)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 #endif /* INC_STM32F446XX_H_ */
