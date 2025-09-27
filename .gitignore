@@ -1,0 +1,50 @@
+#-------------------------------------------------------------------------------
+# STM32CubeIDE (Eclipse CDT/EGit) Project Files
+#-------------------------------------------------------------------------------
+
+# Build output directories (Debug and Release are typical defaults)
+Debug/
+Release/
+build/
+*.[Ss]19
+*.[Ss]28
+*.[Ss]37
+*.bin
+*.elf
+*.hex
+*.lst
+*.map
+*.o
+*.obj
+*.opt
+*.out
+*.a
+*.lib
+*.d
+
+# Object list and dependency files
+objects.list
+*.su
+
+# IDE-specific configuration and workspace files
+.settings/
+.settings.bak/
+.settings/
+.cproject.bak
+.project.bak
+
+# Launch configurations (often contain machine-specific paths/settings)
+*.launch
+
+# Eclipse/CDT cache/metadata (often hidden)
+.metadata/
+.pdom
+.history/
+
+# CubeMX code generation backups (usually files with a tilde ~)
+*~
+*.bak
+
+# Other common OS/VCS generated files
+.DS_Store
+Thumbs.db
