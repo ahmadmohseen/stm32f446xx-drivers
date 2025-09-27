@@ -10,6 +10,7 @@
 
 #include<stdint.h>
 
+
 // Base addresses of FLash and SRAM memories
 
 #define FLASH_BASEADDR			0x08000000U
@@ -18,6 +19,7 @@
 #define ROM						0x1FFF0000U
 #define SRAM					SRAM1_BASEADDR
 
+
 // AHBx and APBx Bus Peripheral base addresses
 
 #define PERIPH_BASE				0x40000000U
@@ -25,6 +27,7 @@
 #define APB2PERIPH_BASEADDR		0x40010000U
 #define AHB1PERIPH_BASEADDR		0x40020000U
 #define AHB2PERIPH_BASEADDR		0x50000000U
+
 
 // Base addresses of AHB1 bus peripherals
 
@@ -38,6 +41,7 @@
 #define GPIOH_BASEADDR			(AHB1PERIPH_BASEADDR + 0x1C00)
 #define RCC_BASEADDR			(AHB1PERIPH_BASEADDR + 0x3800)
 
+
 // Base addresses of APB1  bus peripherals
 
 #define SPI2_BASEADDR			(PERIPH_BASE + 0x3800)
@@ -49,6 +53,7 @@
 #define USART3_BASEADDR			(PERIPH_BASE + 0x4800)
 #define UART4_BASEADDR			(PERIPH_BASE + 0x4C00)
 #define UART5_BASEADDR			(PERIPH_BASE + 0x5000)
+
 
 // Base addresses of APB2 bus peripherals
 
@@ -118,23 +123,85 @@ typedef struct {
 #define GPIOG					((GPIO_RegDef_t*)GPIOG_BASEADDR)
 #define GPIOH					((GPIO_RegDef_t*)GPIOH_BASEADDR)
 
-#define RCC					((RCC_RegDef_t*)RCC_BASEADDR)
+#define RCC						((RCC_RegDef_t*)RCC_BASEADDR)
 
 
+//Clock Enable Macros for GPIOx peripherals
+
+#define GPIOA_PCLK_EN()			( RCC->AHBENR[0] |= (1 << 0) )
+#define GPIOB_PCLK_EN()			( RCC->AHBENR[0] |= (1 << 1) )
+#define GPIOC_PCLK_EN()			( RCC->AHBENR[0] |= (1 << 2) )
+#define GPIOD_PCLK_EN()			( RCC->AHBENR[0] |= (1 << 3) )
+#define GPIOE_PCLK_EN()			( RCC->AHBENR[0] |= (1 << 4) )
+#define GPIOF_PCLK_EN()			( RCC->AHBENR[0] |= (1 << 5) )
+#define GPIOG_PCLK_EN()			( RCC->AHBENR[0] |= (1 << 6) )
+#define GPIOH_PCLK_EN()			( RCC->AHBENR[0] |= (1 << 7) )
 
 
+//Clock Enable Macros for I2Cx peripherals
+
+#define I2C1_PCLK_EN()			(RCC->APBENR[0] |= (1 << 21) )
+#define I2C2_PCLK_EN()			(RCC->APBENR[0] |= (1 << 22) )
+#define I2C3_PCLK_EN()			(RCC->APBENR[0] |= (1 << 23) )
 
 
+//Clock Enable Macros for I2Cx peripherals
+
+#define SPI1_PCLK_EN()			( RCC->APBENR[1] |= (1 << 12) )
+#define SPI2_PCLK_EN()			( RCC->APBENR[0] |= (1 << 14) )
+#define SPI3_PCLK_EN()			( RCC->APBENR[0] |= (1 << 15) )
 
 
+// Clock Enable Macros for USARTx peripherals
+
+#define USART2_PCLK_EN()		(RCC->APBENR[0] |= (1 << 17) )
+#define USART3_PCLK_EN()		(RCC->APBENR[0] |= (1 << 18) )
+#define USART1_PCLK_EN()		(RCC->APBENR[1] |= (1 << 4) )
+#define USART6_PCLK_EN()		(RCC->APBENR[1] |= (1 << 5) )
 
 
+// Clock Enable Macros for SYSCFG peripheral
+
+#define SYSCFG_PCLK_EN()		(RCC->APBENR[1] |= (1 << 14) )
 
 
+// Clock Disable Macros for GPIOx peripherals
+
+#define GPIOA_PCLK_DI()			( RCC->AHBENR[0] &= ~(1 << 0) )
+#define GPIOB_PCLK_DI()			( RCC->AHBENR[0] &= ~(1 << 1) )
+#define GPIOC_PCLK_DI()			( RCC->AHBENR[0] &= ~(1 << 2) )
+#define GPIOD_PCLK_DI()			( RCC->AHBENR[0] &= ~(1 << 3) )
+#define GPIOE_PCLK_DI()			( RCC->AHBENR[0] &= ~(1 << 4) )
+#define GPIOF_PCLK_DI()			( RCC->AHBENR[0] &= ~(1 << 5) )
+#define GPIOG_PCLK_DI()			( RCC->AHBENR[0] &= ~(1 << 6) )
+#define GPIOH_PCLK_DI()			( RCC->AHBENR[0] &= ~(1 << 7) )
 
 
+//Clock Disable Macros for I2Cx peripherals
+
+#define I2C1_PCLK_DI()			(RCC->APBENR[0] &= ~(1 << 21) )
+#define I2C2_PCLK_DI()			(RCC->APBENR[0] &= ~(1 << 22) )
+#define I2C3_PCLK_DI()			(RCC->APBENR[0] &= ~(1 << 23))
 
 
+//Clock Disable Macros for I2Cx peripherals
+
+#define SPI1_PCLK_DI()			( RCC->APBENR[1] &= ~(1 << 12) )
+#define SPI2_PCLK_DI()			( RCC->APBENR[0] &= ~(1 << 14) )
+#define SPI3_PCLK_DI()			( RCC->APBENR[0] &= ~(1 << 15) )
+
+
+// Clock Disable Macros for USARTx peripherals
+
+#define USART2_PCLK_DI()		(RCC->APBENR[0] &= ~(1 << 17) )
+#define USART3_PCLK_DI()		(RCC->APBENR[0] &= ~(1 << 18) )
+#define USART1_PCLK_DI()		(RCC->APBENR[1] &= ~(1 << 4) )
+#define USART6_PCLK_DI()		(RCC->APBENR[1] &= ~(1 << 5) )
+
+
+// Clock Disable Macros for SYSCFG peripheral
+
+#define SYSCFG_PCLK_DI()		(RCC->APBENR[1] &= ~(1 << 14) )
 
 
 
