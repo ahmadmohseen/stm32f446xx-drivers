@@ -11,6 +11,38 @@
 #include<stdint.h>
 
 
+/**********************************START:Processor Specific Details **********************************/
+/*
+ * ARM Cortex Mx Processor NVIC ISERx register Addresses
+ */
+
+#define NVIC_ISER0          ( (volatile uint32_t*)0xE000E100 )
+#define NVIC_ISER1          ( (volatile uint32_t*)0xE000E104 )
+#define NVIC_ISER2          ( (volatile uint32_t*)0xE000E108 )
+#define NVIC_ISER3          ( (volatile uint32_t*)0xE000E10c )
+
+
+/*
+ * ARM Cortex Mx Processor NVIC ICERx register Addresses
+ */
+#define NVIC_ICER0 			((volatile uint32_t*)0XE000E180)
+#define NVIC_ICER1			((volatile uint32_t*)0XE000E184)
+#define NVIC_ICER2  		((volatile uint32_t*)0XE000E188)
+#define NVIC_ICER3			((volatile uint32_t*)0XE000E18C)
+
+
+/*
+ * ARM Cortex Mx Processor Priority Register Address Calculation
+ */
+#define NVIC_PR_BASE_ADDR 	((volatile uint32_t*)0xE000E400)
+
+/*
+ * ARM Cortex Mx Processor number of priority bits implemented in Priority Register
+ */
+#define NO_PR_BITS_IMPLEMENTED  4
+
+
+
 // Base addresses of FLash and SRAM memories
 
 #define FLASH_BASEADDR			0x08000000U
@@ -112,6 +144,29 @@ typedef struct {
 }RCC_RegDef_t;
 
 
+typedef struct
+{
+	volatile uint32_t IMR;    /*!< Give a short description,          	  	    Address offset: 0x00 */
+	volatile uint32_t EMR;    /*!< TODO,                						Address offset: 0x04 */
+	volatile uint32_t RTSR;   /*!< TODO,  									     Address offset: 0x08 */
+	volatile uint32_t FTSR;   /*!< TODO, 										Address offset: 0x0C */
+	volatile uint32_t SWIER;  /*!< TODO,  									   Address offset: 0x10 */
+	volatile uint32_t PR;     /*!< TODO,                   					   Address offset: 0x14 */
+
+}EXTI_RegDef_t;
+
+
+typedef struct
+{
+	volatile uint32_t MEMRMP;       /*!< Give a short description,                    Address offset: 0x00      */
+	volatile uint32_t PMC;          /*!< TODO,     									  Address offset: 0x04      */
+	volatile uint32_t EXTICR[4];    /*!< TODO , 									  Address offset: 0x08-0x14 */
+	uint32_t RESERVED1[2];  	/*!< TODO          							  Reserved, 0x18-0x1C    	*/
+	volatile uint32_t CMPCR;        /*!< TODO         								  Address offset: 0x20      */
+	uint32_t RESERVED2[2];  	/*!<                                             Reserved, 0x24-0x28 	    */
+	volatile uint32_t CFGR;         /*!< TODO                                         Address offset: 0x2C   	*/
+}SYSCFG_RegDef_t;
+
 // Peripheral definitions (Peripheral base addresses typecasted to xxx_RegDef_t)
 
 #define GPIOA					((GPIO_RegDef_t*)GPIOA_BASEADDR)
@@ -124,6 +179,9 @@ typedef struct {
 #define GPIOH					((GPIO_RegDef_t*)GPIOH_BASEADDR)
 
 #define RCC						((RCC_RegDef_t*)RCC_BASEADDR)
+
+#define EXTI					((EXTI_RegDef_t*)EXTI_BASEADDR)
+#define SYSCFG					((SYSCFG_RegDef_t*)SYSCFG_BASEADDR)
 
 
 //Clock Enable Macros for GPIOx peripherals
@@ -207,17 +265,53 @@ typedef struct {
 
 //  Macros to reset GPIOx peripherals
 
-#define GPIOA_REG_RESET()				do{ (RCC->AHB1RSTR |= (1 << 0)); (RCC->AHB1RSTR &= ~(1 << 0)); }while(0)
-#define GPIOB_REG_RESET()               do{ (RCC->AHB1RSTR |= (1 << 1)); (RCC->AHB1RSTR &= ~(1 << 1)); }while(0)
-#define GPIOC_REG_RESET()               do{ (RCC->AHB1RSTR |= (1 << 2)); (RCC->AHB1RSTR &= ~(1 << 2)); }while(0)
-#define GPIOD_REG_RESET()               do{ (RCC->AHB1RSTR |= (1 << 3)); (RCC->AHB1RSTR &= ~(1 << 3)); }while(0)
-#define GPIOE_REG_RESET()               do{ (RCC->AHB1RSTR |= (1 << 4)); (RCC->AHB1RSTR &= ~(1 << 4)); }while(0)
-#define GPIOF_REG_RESET()               do{ (RCC->AHB1RSTR |= (1 << 5)); (RCC->AHB1RSTR &= ~(1 << 5)); }while(0)
-#define GPIOG_REG_RESET()               do{ (RCC->AHB1RSTR |= (1 << 6)); (RCC->AHB1RSTR &= ~(1 << 6)); }while(0)
-#define GPIOH_REG_RESET()               do{ (RCC->AHB1RSTR |= (1 << 7)); (RCC->AHB1RSTR &= ~(1 << 7)); }while(0)
+#define GPIOA_REG_RESET()				do{ (RCC->AHBRSTR[0] |= (1 << 0)); (RCC->AHBRSTR[0] &= ~(1 << 0)); }while(0)
+#define GPIOB_REG_RESET()               do{ (RCC->AHBRSTR[0] |= (1 << 1)); (RCC->AHBRSTR[0] &= ~(1 << 1)); }while(0)
+#define GPIOC_REG_RESET()               do{ (RCC->AHBRSTR[0] |= (1 << 2)); (RCC->AHBRSTR[0] &= ~(1 << 2)); }while(0)
+#define GPIOD_REG_RESET()               do{ (RCC->AHBRSTR[0] |= (1 << 3)); (RCC->AHBRSTR[0] &= ~(1 << 3)); }while(0)
+#define GPIOE_REG_RESET()               do{ (RCC->AHBRSTR[0] |= (1 << 4)); (RCC->AHBRSTR[0] &= ~(1 << 4)); }while(0)
+#define GPIOF_REG_RESET()               do{ (RCC->AHBRSTR[0] |= (1 << 5)); (RCC->AHBRSTR[0] &= ~(1 << 5)); }while(0)
+#define GPIOG_REG_RESET()               do{ (RCC->AHBRSTR[0] |= (1 << 6)); (RCC->AHBRSTR[0] &= ~(1 << 6)); }while(0)
+#define GPIOH_REG_RESET()               do{ (RCC->AHBRSTR[0] |= (1 << 7)); (RCC->AHBRSTR[0] &= ~(1 << 7)); }while(0)
 
 
+/*
+ * This macro returns a code( between 0 to 7) for a given GPIO base address(x)
+ */
+#define GPIO_BASEADDR_TO_CODE(x)      ( (x == GPIOA)?0:\
+										(x == GPIOB)?1:\
+										(x == GPIOC)?2:\
+										(x == GPIOD)?3:\
+								        (x == GPIOE)?4:\
+								        (x == GPIOF)?5:\
+								        (x == GPIOG)?6:\
+								        (x == GPIOH)?7: \
+								        (x == GPIOI)?8:0)
 
+
+/*
+ * IRQ(Interrupt Request) Numbers of STM32F4xxx MCU
+ */
+
+#define IRQ_NO_EXTI0 		6
+#define IRQ_NO_EXTI1 		7
+#define IRQ_NO_EXTI2 		8
+#define IRQ_NO_EXTI3 		9
+#define IRQ_NO_EXTI4 		10
+#define IRQ_NO_EXTI9_5 		23
+#define IRQ_NO_EXTI15_10 	40
+#define IRQ_NO_SPI1			35
+#define IRQ_NO_SPI2         36
+#define IRQ_NO_SPI3         51
+#define IRQ_NO_SPI4
+#define IRQ_NO_I2C1_EV     31
+#define IRQ_NO_I2C1_ER     32
+#define IRQ_NO_USART1	    37
+#define IRQ_NO_USART2	    38
+#define IRQ_NO_USART3	    39
+#define IRQ_NO_UART4	    52
+#define IRQ_NO_UART5	    53
+#define IRQ_NO_USART6	    71
 // Generic Macros
 
 
