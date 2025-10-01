@@ -92,6 +92,7 @@
 #define USART1_BASEADDR			(APB2PERIPH_BASEADDR + 0x1000)
 #define USART6_BASEADDR			(APB2PERIPH_BASEADDR + 0x1400)
 #define SPI1_BASEADDR			(APB2PERIPH_BASEADDR + 0x3000)
+#define SPI4_BASEADDR			(APB2PERIPH_BASEADDR + 0x3400)
 #define SYSCFG_BASEADDR			(APB2PERIPH_BASEADDR + 0x3800)
 #define EXTI_BASEADDR			(APB2PERIPH_BASEADDR + 0x3C00)
 
@@ -100,72 +101,87 @@
 
 typedef struct {
 
-	volatile uint32_t MODER;				//GPIO port mode register
-	volatile uint32_t OTYPER;				//GPIO port output type register
-	volatile uint32_t OSPEEDR;				//GPIO port output speed register
-	volatile uint32_t PUPDR;				//GPIO port pull-up/pull-down register
-	volatile uint32_t IDR;					//GPIO port input data register
-	volatile uint32_t ODR;					//GPIO port output data register
-	volatile uint32_t BSRR;					//GPIO port bit set/reset register
-	volatile uint32_t LCKR;					//GPIO port configuration lock register
-	volatile uint32_t AFR[2];				//GPIO alternate function low[0]/high[1] registers
+	volatile uint32_t MODER;				// GPIO port mode register
+	volatile uint32_t OTYPER;				// GPIO port output type register
+	volatile uint32_t OSPEEDR;				// GPIO port output speed register
+	volatile uint32_t PUPDR;				// GPIO port pull-up/pull-down register
+	volatile uint32_t IDR;					// GPIO port input data register
+	volatile uint32_t ODR;					// GPIO port output data register
+	volatile uint32_t BSRR;					// GPIO port bit set/reset register
+	volatile uint32_t LCKR;					// GPIO port configuration lock register
+	volatile uint32_t AFR[2];				// GPIO alternate function low[0]/high[1] registers
 
 }GPIO_RegDef_t;
 
 
 typedef struct {
 
-	volatile uint32_t CR;					//RCC clock control register
-	volatile uint32_t PLLCFGR;				//RCC PLL configuration register
-	volatile uint32_t CFGR;					//RCC clock configuration register
-	volatile uint32_t CIR;					//RCC clock interrupt register
-	volatile uint32_t AHBRSTR[3];			//RCC AHB peripheral reset registerS , [0] -> AHB1 , etc.
+	volatile uint32_t CR;					// RCC clock control register
+	volatile uint32_t PLLCFGR;				// RCC PLL configuration register
+	volatile uint32_t CFGR;					// RCC clock configuration register
+	volatile uint32_t CIR;					// RCC clock interrupt register
+	volatile uint32_t AHBRSTR[3];			// RCC AHB peripheral reset registerS , [0] -> AHB1 , etc.
 	uint32_t RESERVED_1;
-	volatile uint32_t APBRSTR[2];			//RCC APB peripheral reset registers , [0] -> APB1 , etc.
+	volatile uint32_t APBRSTR[2];			// RCC APB peripheral reset registers , [0] -> APB1 , etc.
 	uint32_t RESERVED_ARR_1[2];
-	volatile uint32_t AHBENR[3];			//RCC AHB peripheral clock enable registers ,  [0] -> AHB1 , etc.
+	volatile uint32_t AHBENR[3];			// RCC AHB peripheral clock enable registers ,  [0] -> AHB1 , etc.
 	uint32_t RESERVED_2;
-	volatile uint32_t APBENR[2];			//RCC APB peripheral clock enable registers , [0] -> APB1 , etc.
+	volatile uint32_t APBENR[2];			// RCC APB peripheral clock enable registers , [0] -> APB1 , etc.
 	uint32_t RESERVED_ARR_2[2];
-	volatile uint32_t AHBLPENR[3];			//RCC AHB1 peripheral clock enable in low power mode register , [0] -> AHB1 , etc.
+	volatile uint32_t AHBLPENR[3];			// RCC AHB1 peripheral clock enable in low power mode register , [0] -> AHB1 , etc.
 	uint32_t RESERVED_3;
-	volatile uint32_t APBLPENR[2];			//RCC APB1 peripheral clock enable in low power mode register , [0] -> APB1 , etc.
+	volatile uint32_t APBLPENR[2];			// RCC APB1 peripheral clock enable in low power mode register , [0] -> APB1 , etc.
 	uint32_t RESERVED_ARR_3[2];
-	volatile uint32_t BDCR;					//RCC Backup domain control register
-	volatile uint32_t CSR;					//RCC clock control and status register
+	volatile uint32_t BDCR;					// RCC Backup domain control register
+	volatile uint32_t CSR;					// RCC clock control and status register
 	uint32_t RESERVED_ARR_4[2];
-	volatile uint32_t SSCGR;				//RCC spread spectrum clock generation register
-	volatile uint32_t PLLI2SCFGR;			//RCC PLLI2S configuration register
-	volatile uint32_t PLLSAICFGR;			//RCC PLL configuration register
-	volatile uint32_t DCKCFGR;				//RCC dedicated clock configuration register
-	volatile uint32_t CKGATENR;				//RCC clocks gated enable register
-	volatile uint32_t DCKCFGR2;				//RCC dedicated clocks configuration register 2
+	volatile uint32_t SSCGR;				// RCC spread spectrum clock generation register
+	volatile uint32_t PLLI2SCFGR;			// RCC PLLI2S configuration register
+	volatile uint32_t PLLSAICFGR;			// RCC PLL configuration register
+	volatile uint32_t DCKCFGR;				// RCC dedicated clock configuration register
+	volatile uint32_t CKGATENR;				// RCC clocks gated enable register
+	volatile uint32_t DCKCFGR2;				// RCC dedicated clocks configuration register 2
 
 }RCC_RegDef_t;
 
 
 typedef struct
 {
-	volatile uint32_t IMR;    /*!< Give a short description,          	  	    Address offset: 0x00 */
-	volatile uint32_t EMR;    /*!< TODO,                						Address offset: 0x04 */
-	volatile uint32_t RTSR;   /*!< TODO,  									     Address offset: 0x08 */
-	volatile uint32_t FTSR;   /*!< TODO, 										Address offset: 0x0C */
-	volatile uint32_t SWIER;  /*!< TODO,  									   Address offset: 0x10 */
-	volatile uint32_t PR;     /*!< TODO,                   					   Address offset: 0x14 */
+	volatile uint32_t IMR;    				// EXTI Interrupt mask register
+	volatile uint32_t EMR;    				// EXTI Event mask register
+	volatile uint32_t RTSR;  			 	// EXTI Rising trigger selection register
+	volatile uint32_t FTSR;   				// EXTI Falling trigger selection register
+	volatile uint32_t SWIER;  				// EXTI Software interrupt event register
+	volatile uint32_t PR;     				// EXTI Pending register
 
 }EXTI_RegDef_t;
 
 
 typedef struct
 {
-	volatile uint32_t MEMRMP;       /*!< Give a short description,                    Address offset: 0x00      */
-	volatile uint32_t PMC;          /*!< TODO,     									  Address offset: 0x04      */
-	volatile uint32_t EXTICR[4];    /*!< TODO , 									  Address offset: 0x08-0x14 */
-	uint32_t RESERVED1[2];  	/*!< TODO          							  Reserved, 0x18-0x1C    	*/
-	volatile uint32_t CMPCR;        /*!< TODO         								  Address offset: 0x20      */
-	uint32_t RESERVED2[2];  	/*!<                                             Reserved, 0x24-0x28 	    */
-	volatile uint32_t CFGR;         /*!< TODO                                         Address offset: 0x2C   	*/
+	volatile uint32_t MEMRMP;       		// SYSCFG memory remap register
+	volatile uint32_t PMC;          		// SYSCFG peripheral mode configuration register
+	volatile uint32_t EXTICR[4];    		// SYSCFG external interrupt configuration registers
+	uint32_t RESERVED1[2];  				// Reserved
+	volatile uint32_t CMPCR;        		// SYSCFG Compensation cell control register
+	uint32_t RESERVED2[2];  				// Reserved
+	volatile uint32_t CFGR;         		// SYSCFG configuration register
 }SYSCFG_RegDef_t;
+
+
+typedef struct
+{
+	volatile uint32_t CR1;					// SPI control register 1
+	volatile uint32_t CR2;					// SPI control register 2
+	volatile uint32_t SR;					// SPI status register
+	volatile uint32_t DR;					// SPI data register
+	volatile uint32_t CRCPR;				// SPI CRC polynomial register
+	volatile uint32_t RXCRCR;				// SPI RX CRC register
+	volatile uint32_t TXCRCR;				// SPI TX CRC register
+	volatile uint32_t I2SCFGR;				// SPI_I2S configuration register
+	volatile uint32_t I2SPR;				// SPI_I2S prescaler register
+}SPI_RegDef_t;
+
 
 // Peripheral definitions (Peripheral base addresses typecasted to xxx_RegDef_t)
 
@@ -182,6 +198,11 @@ typedef struct
 
 #define EXTI					((EXTI_RegDef_t*)EXTI_BASEADDR)
 #define SYSCFG					((SYSCFG_RegDef_t*)SYSCFG_BASEADDR)
+
+#define SPI1					((SPI_RegDef_t*)SPI1_BASEADDR)
+#define SPI2					((SPI_RegDef_t*)SPI2_BASEADDR)
+#define SPI3					((SPI_RegDef_t*)SPI3_BASEADDR)
+#define SPI4					((SPI_RegDef_t*)SPI4_BASEADDR)
 
 
 //Clock Enable Macros for GPIOx peripherals
@@ -208,6 +229,7 @@ typedef struct
 #define SPI1_PCLK_EN()			( RCC->APBENR[1] |= (1 << 12) )
 #define SPI2_PCLK_EN()			( RCC->APBENR[0] |= (1 << 14) )
 #define SPI3_PCLK_EN()			( RCC->APBENR[0] |= (1 << 15) )
+#define SPI4_PCLK_EN()			( RCC->APBENR[1] |= (1 << 13) )
 
 
 // Clock Enable Macros for USARTx peripherals
@@ -247,6 +269,7 @@ typedef struct
 #define SPI1_PCLK_DI()			( RCC->APBENR[1] &= ~(1 << 12) )
 #define SPI2_PCLK_DI()			( RCC->APBENR[0] &= ~(1 << 14) )
 #define SPI3_PCLK_DI()			( RCC->APBENR[0] &= ~(1 << 15) )
+#define SPI4_PCLK_DI()			( RCC->APBENR[1] &= ~(1 << 13) )
 
 
 // Clock Disable Macros for USARTx peripherals
@@ -273,6 +296,14 @@ typedef struct
 #define GPIOF_REG_RESET()               do{ (RCC->AHBRSTR[0] |= (1 << 5)); (RCC->AHBRSTR[0] &= ~(1 << 5)); }while(0)
 #define GPIOG_REG_RESET()               do{ (RCC->AHBRSTR[0] |= (1 << 6)); (RCC->AHBRSTR[0] &= ~(1 << 6)); }while(0)
 #define GPIOH_REG_RESET()               do{ (RCC->AHBRSTR[0] |= (1 << 7)); (RCC->AHBRSTR[0] &= ~(1 << 7)); }while(0)
+
+
+// Macros to reset SPIx peripherals
+
+#define SPI2_REG_RESET()				do{(RCC->APBRSTR[0] |= (1 << 14)); (RCC->APBRSTR[0] &= ~(1 << 14)); }while(0)
+#define SPI3_REG_RESET()				do{(RCC->APBRSTR[0] |= (1 << 15)); (RCC->APBRSTR[0] &= ~(1 << 15)); }while(0)
+#define SPI1_REG_RESET()				do{(RCC->APBRSTR[1] |= (1 << 12)); (RCC->APBRSTR[1] &= ~(1 << 12)); }while(0)
+#define SPI4_REG_RESET()				do{(RCC->APBRSTR[1] |= (1 << 13)); (RCC->APBRSTR[1] &= ~(1 << 13)); }while(0)
 
 
 /*
@@ -312,6 +343,29 @@ typedef struct
 #define IRQ_NO_UART4	    52
 #define IRQ_NO_UART5	    53
 #define IRQ_NO_USART6	    71
+
+
+/*
+ * Macros for all possible priority levels
+ */
+#define NVIC_IRQ_PRI0    0
+#define NVIC_IRQ_PRI1    1
+#define NVIC_IRQ_PRI2    2
+#define NVIC_IRQ_PRI3    3
+#define NVIC_IRQ_PRI4    4
+#define NVIC_IRQ_PRI5    5
+#define NVIC_IRQ_PRI6    6
+#define NVIC_IRQ_PRI7    7
+#define NVIC_IRQ_PRI8    8
+#define NVIC_IRQ_PRI9    9
+#define NVIC_IRQ_PRI10   10
+#define NVIC_IRQ_PRI11   11
+#define NVIC_IRQ_PRI12   12
+#define NVIC_IRQ_PRI13   13
+#define NVIC_IRQ_PRI14   14
+#define NVIC_IRQ_PRI15   15
+
+
 // Generic Macros
 
 
@@ -321,8 +375,58 @@ typedef struct
 #define RESET				DISABLE
 #define GPIO_PIN_SET		SET
 #define GPIO_PIN_RESET		RESET
+#define FLAG_SET			SET
+#define FLAG_RESET			RESET
 
 
+
+/******************************************************************************************
+ *Bit position definitions of SPI peripheral
+ ******************************************************************************************/
+
+
+/*
+ * Bit position definitions SPI_CR1
+ */
+#define SPI_CR1_CPHA     				 0
+#define SPI_CR1_CPOL      				 1
+#define SPI_CR1_MSTR     				 2
+#define SPI_CR1_BR   					 3
+#define SPI_CR1_SPE     				 6
+#define SPI_CR1_LSBFIRST   			 	 7
+#define SPI_CR1_SSI     				 8
+#define SPI_CR1_SSM      				 9
+#define SPI_CR1_RXONLY      		 	10
+#define SPI_CR1_DFF     			 	11
+#define SPI_CR1_CRCNEXT   			 	12
+#define SPI_CR1_CRCEN   			 	13
+#define SPI_CR1_BIDIOE     			 	14
+#define SPI_CR1_BIDIMODE      			15
+
+/*
+ * Bit position definitions SPI_CR2
+ */
+#define SPI_CR2_RXDMAEN		 			0
+#define SPI_CR2_TXDMAEN				 	1
+#define SPI_CR2_SSOE				 	2
+#define SPI_CR2_FRF						4
+#define SPI_CR2_ERRIE					5
+#define SPI_CR2_RXNEIE				 	6
+#define SPI_CR2_TXEIE					7
+
+
+/*
+ * Bit position definitions SPI_SR
+ */
+#define SPI_SR_RXNE						0
+#define SPI_SR_TXE				 		1
+#define SPI_SR_CHSIDE				 	2
+#define SPI_SR_UDR					 	3
+#define SPI_SR_CRCERR				 	4
+#define SPI_SR_MODF					 	5
+#define SPI_SR_OVR					 	6
+#define SPI_SR_BSY					 	7
+#define SPI_SR_FRE					 	8
 
 
 
