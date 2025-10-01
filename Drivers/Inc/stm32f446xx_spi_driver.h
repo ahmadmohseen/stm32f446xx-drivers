@@ -11,25 +11,49 @@
 
 #include "stm32f446xx.h"
 
+
 // Configuration structure for SPIx peripheral
 
 typedef struct
 {
-	uint8_t SPI_DeviceMode;
-	uint8_t SPI_BusConfig;
-	uint8_t SPI_SclkSpeed;
-	uint8_t SPI_DFF;
-	uint8_t SPI_CPOL;
-	uint8_t SPI_CPHA;
-	uint8_t SPI_SSM;
+	uint8_t 		SPI_DeviceMode;
+	uint8_t 		SPI_BusConfig;
+	uint8_t 		SPI_SclkSpeed;
+	uint8_t 		SPI_DFF;
+	uint8_t 		SPI_CPOL;
+	uint8_t 		SPI_CPHA;
+	uint8_t 		SPI_SSM;
 }SPI_Config_t;
 
 
 typedef struct
 {
-	SPI_RegDef_t *pSPIx;
-	SPI_Config_t SPIConfig;
+	SPI_RegDef_t		*pSPIx;
+	SPI_Config_t 		SPIConfig;
+	uint8_t				*pTxBuffer;
+	uint8_t				*pRxBuffer;
+	uint32_t			TxLen;
+	uint32_t			Rxlen;
+	uint8_t				TxState;
+	uint8_t				RxState;
 }SPI_Handle_t;
+
+
+/*
+ * SPI application states
+ */
+#define SPI_READY 					0
+#define SPI_BUSY_IN_RX 				1
+#define SPI_BUSY_IN_TX 				2
+
+
+/*
+ * Possible SPI Application events
+ */
+#define SPI_EVENT_TX_CMPLT   1
+#define SPI_EVENT_RX_CMPLT   2
+#define SPI_EVENT_OVR_ERR    3
+#define SPI_EVENT_CRC_ERR    4
 
 
 /*
@@ -68,8 +92,8 @@ typedef struct
  * @SPI_DFF
  */
 
-#define SPI_DIFF_8BITS							0
-#define SPI_DIFF_16BITS							1
+#define SPI_DFF_8BITS							0
+#define SPI_DFF_16BITS							1
 
 
 /*
