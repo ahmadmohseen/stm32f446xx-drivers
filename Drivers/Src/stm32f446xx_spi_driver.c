@@ -14,17 +14,17 @@ static void  spi_ovr_err_interrupt_handle(SPI_Handle_t *pSPIHandle);
 
 
 /*********************************************************************
- * @fn      		  -
+ * @fn      		  - SPI_PeriClockControl
  *
- * @brief             -
+ * @brief             - This function enables or disables peripheral clock for the given SPI port
  *
+ * @param[in]         - pSPIx: base address of the SPI peripheral
+ * @param[in]         - EnorDi: ENABLE or DISABLE macros
  * @param[in]         -
- * @param[in]         -
- * @param[in]         -
  *
- * @return            -
+ * @return            - none
  *
- * @Note              -
+ * @Note              - none
 
  */
 
@@ -57,17 +57,17 @@ void SPI_PeriClockControl(SPI_RegDef_t *pSPIx, uint8_t EnorDi)
 
 
 /*********************************************************************
- * @fn      		  -
+ * @fn      		  - SPI_Init
  *
- * @brief             -
+ * @brief             - This function initializes SPI peripheral with the given configuration
  *
+ * @param[in]         - pSPIHandle: pointer to SPI handle structure containing SPI base address and configuration
  * @param[in]         -
  * @param[in]         -
- * @param[in]         -
  *
- * @return            -
+ * @return            - none
  *
- * @Note              -
+ * @Note              - none
 
  */
 
@@ -121,17 +121,17 @@ void SPI_Init(SPI_Handle_t *pSPIHandle)
 
 
 /*********************************************************************
- * @fn      		  -
+ * @fn      		  - SPI_DeInit
  *
- * @brief             -
+ * @brief             - This function resets all the registers of the given SPI peripheral
  *
+ * @param[in]         - pSPIx: base address of the SPI peripheral
  * @param[in]         -
  * @param[in]         -
- * @param[in]         -
  *
- * @return            -
+ * @return            - none
  *
- * @Note              -
+ * @Note              - none
 
  */
 
@@ -150,17 +150,17 @@ void SPI_DeInit(SPI_RegDef_t *pSPIx)
 
 
 /*********************************************************************
- * @fn      		  -
+ * @fn      		  - SPI_GetFlagStatus
  *
- * @brief             -
+ * @brief             - This function returns the status of the given SPI flag
  *
+ * @param[in]         - pSPIx: base address of the SPI peripheral
+ * @param[in]         - FlagName: name of the flag to check
  * @param[in]         -
- * @param[in]         -
- * @param[in]         -
  *
- * @return            -
+ * @return            - FLAG_SET or FLAG_RESET
  *
- * @Note              -
+ * @Note              - none
 
  */
 
@@ -176,17 +176,17 @@ uint8_t SPI_GetFlagStatus(SPI_RegDef_t *pSPIx, uint32_t FlagName)
 
 
 /*********************************************************************
- * @fn      		  -
+ * @fn      		  - SPI_SendData
  *
- * @brief             -
+ * @brief             - This function sends data over SPI peripheral (blocking mode)
  *
- * @param[in]         -
- * @param[in]         -
- * @param[in]         -
+ * @param[in]         - pSPIx: base address of the SPI peripheral
+ * @param[in]         - pTxBuffer: pointer to transmit buffer
+ * @param[in]         - Len: length of data to transmit
  *
- * @return            -
+ * @return            - none
  *
- * @Note              -
+ * @Note              - This is a blocking call
 
  */
 
@@ -221,13 +221,13 @@ void SPI_SendData(SPI_RegDef_t *pSPIx,uint8_t *pTxBuffer, uint32_t Len)
 /*********************************************************************
  * @fn      		  - SPI_ReceiveData
  *
- * @brief             -
+ * @brief             - This function receives data over SPI peripheral (blocking mode)
  *
- * @param[in]         -
- * @param[in]         -
- * @param[in]         -
+ * @param[in]         - pSPIx: base address of the SPI peripheral
+ * @param[in]         - pRxBuffer: pointer to receive buffer
+ * @param[in]         - Len: length of data to receive
  *
- * @return            -
+ * @return            - none
  *
  * @Note              -
 
@@ -351,10 +351,10 @@ void SPI_IRQHandling(SPI_Handle_t *pHandle)
 /*********************************************************************
  * @fn      		  - SPI_PeripheralControl
  *
- * @brief             -
+ * @brief             - This function enables or disables SPI peripheral
  *
- * @param[in]         -
- * @param[in]         -
+ * @param[in]         - pSPIx: base address of the SPI peripheral
+ * @param[in]         - EnOrDi: ENABLE or DISABLE macros
  * @param[in]         -
  *
  * @return            -
@@ -379,10 +379,10 @@ void SPI_PeripheralControl(SPI_RegDef_t *pSPIx, uint8_t EnOrDi)
 /*********************************************************************
  * @fn      		  - SPI_SSIConfig
  *
- * @brief             -
+ * @brief             - This function configures SSI bit in CR1 register
  *
- * @param[in]         -
- * @param[in]         -
+ * @param[in]         - pSPIx: base address of the SPI peripheral
+ * @param[in]         - EnOrDi: ENABLE or DISABLE macros
  * @param[in]         -
  *
  * @return            -
@@ -432,10 +432,10 @@ void SPI_SSOEConfig(SPI_RegDef_t *pSPIx, uint8_t EnOrDi)
 /*********************************************************************
  * @fn      		  - SPI_IRQInterruptConfig
  *
- * @brief             -
+ * @brief             - This function configures interrupt for the given IRQ number
  *
- * @param[in]         -
- * @param[in]         -
+ * @param[in]         - IRQNumber: IRQ number of the interrupt
+ * @param[in]         - EnorDi: ENABLE or DISABLE macros
  * @param[in]         -
  *
  * @return            -
@@ -487,10 +487,10 @@ void SPI_IRQInterruptConfig(uint8_t IRQNumber, uint8_t EnorDi)
 /*********************************************************************
  * @fn      		  - SPI_IRQPriorityConfig
  *
- * @brief             -
+ * @brief             - This function configures the priority of the given IRQ number
  *
- * @param[in]         -
- * @param[in]         -
+ * @param[in]         - IRQNumber: IRQ number of the interrupt
+ * @param[in]         - IRQPriority: priority value for the interrupt
  * @param[in]         -
  *
  * @return            -
